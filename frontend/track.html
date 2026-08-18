@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Complaint Status - AI Railway System</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-dark navbar-custom py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="bi bi-train-front-fill fs-4 text-warning me-2"></i>
+        <span class="fw-bold fs-5">RailAI Grievance Portal</span>
+      </a>
+      <div>
+        <a href="passenger-dashboard.html" class="btn btn-outline-light btn-sm rounded-pill px-3">Passenger Portal</a>
+        <a href="index.html" class="btn btn-warning btn-sm rounded-pill px-3 text-dark fw-bold ms-2">Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <div class="max-w-2xl mx-auto">
+      <div class="card glass-card border-0 shadow-lg rounded-4 p-4 mb-4 text-center">
+        <h3 class="fw-bold text-dark mb-2"><i class="bi bi-signpost-split-fill text-primary me-2"></i>Track Railway Complaint</h3>
+        <p class="text-muted mb-4">Enter your complaint tracking number to view full status and audit history timeline.</p>
+
+        <div class="input-group input-group-lg shadow-sm rounded-pill overflow-hidden mb-3">
+          <input type="text" id="track-number-input" class="form-control px-4 border-0" placeholder="e.g. RC-2026-000001" value="RC-2026-000001">
+          <button class="btn btn-primary px-4 fw-bold" onclick="trackComplaint()">
+            <i class="bi bi-search me-1"></i> Track Now
+          </button>
+        </div>
+      </div>
+
+      <div id="track-result-box" class="d-none">
+        <div class="card glass-card border-0 shadow-lg rounded-4 p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <span id="track-badge-num" class="badge bg-dark fs-6 me-2">RC-2026-000001</span>
+              <span id="track-badge-status" class="badge badge-status badge-submitted fs-6">SUBMITTED</span>
+            </div>
+            <small id="track-date" class="text-muted"></small>
+          </div>
+
+          <h4 id="track-title" class="fw-bold text-dark mb-2"></h4>
+          <p id="track-desc" class="text-secondary mb-4"></p>
+
+          <div class="bg-light p-3 rounded-3 mb-4">
+            <div class="row g-2 text-sm">
+              <div class="col-6 col-md-3">
+                <small class="text-muted d-block">Category</small>
+                <strong id="track-cat" class="text-primary"></strong>
+              </div>
+              <div class="col-6 col-md-3">
+                <small class="text-muted d-block">Priority</small>
+                <span id="track-pri" class="badge badge-priority-high"></span>
+              </div>
+              <div class="col-6 col-md-3">
+                <small class="text-muted d-block">Department</small>
+                <strong id="track-dept" class="text-dark"></strong>
+              </div>
+              <div class="col-6 col-md-3">
+                <small class="text-muted d-block">Confidence</small>
+                <span id="track-conf" class="text-success fw-bold"></span>
+              </div>
+            </div>
+          </div>
+
+          <h5 class="fw-bold mb-3"><i class="bi bi-clock-history me-2 text-primary"></i>Status History Timeline</h5>
+          <div id="track-history-timeline" class="list-group list-group-flush border-top">
+            <!-- Timeline items inserted dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    async function trackComplaint() {
+      const num = document.getElementById('track-number-input').value.trim();
+      if (!num) {
+        App.showToast('Please enter a valid complaint tracking number.', 'error');
+        return;
+      }
+
+      const box = document.getElementById('track-result-box');
+      box.classList.remove('d-none');
+
+      try {
+        const c = await App.fetchApi(`/complaints/track/${num}`);
+        
+        document.getElementById('track-badge-num').textContent = c.trackingNumber || c.complaintNumber;
+        document.getElementById('track-badge-status').textContent = c.status;
+        document.getElementById('track-badge-status').className = `badge badge-status badge-${c.status.toLowerCase()} fs-6`;
+        document.getElementById('track-date').textContent = App.formatDate(c.createdAt);
+        document.getElementById('track-title').textContent = c.title;
+        document.getElementById('track-desc').textContent = c.description;
+
+        document.getElementById('track-cat').textContent = c.category;
+        document.getElementById('track-pri').textContent = c.priority;
+        document.getElementById('track-pri').className = `badge badge-priority-${c.priority ? c.priority.toLowerCase() : 'medium'}`;
+        document.getElementById('track-dept').textContent = c.assignedDepartment || c.department;
+        document.getElementById('track-conf').textContent = `${Math.round((c.confidenceScore || c.confidence || 0.85)*100)}%`;
+
+        const historyContainer = document.getElementById('track-history-timeline');
+        if (c.statusHistory && c.statusHistory.length > 0) {
+          let html = '';
+          c.statusHistory.forEach(h => {
+            html += `
+              <div class="list-group-item py-3 px-0 border-bottom">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="badge bg-secondary">${h.newStatus}</span>
+                  <small class="text-muted"><i class="bi bi-calendar-event me-1"></i>${App.formatDate(h.createdAt)}</small>
+                </div>
+                <div class="small text-dark"><strong>Remark:</strong> ${h.remark || 'N/A'}</div>
+                <div class="text-muted text-xs">Changed by: ${h.changedBy || 'System'}</div>
+              </div>
+            `;
+          });
+          historyContainer.innerHTML = html;
+        } else {
+          historyContainer.innerHTML = `<div class="py-3 text-muted">No history records found.</div>`;
+        }
+      } catch (err) {
+        App.showToast(err.message || 'Complaint not found.', 'error');
+        box.classList.add('d-none');
+      }
+    }
+  </script>
+</body>
+</html>

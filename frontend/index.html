@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Railway Complaint Classification & Management System</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Disclaimer Header -->
+  <div class="bg-dark text-white-50 py-1 px-3 text-center text-xs border-bottom border-secondary">
+    <i class="bi bi-info-circle me-1 text-warning"></i> Independent academic/project application — not an official Indian Railways website.
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <div class="navbar-brand-logo me-2">
+          <i class="bi bi-train-front-fill fs-4 text-warning"></i>
+        </div>
+        <div>
+          <span class="fw-bold fs-5 d-block text-white">RailAI Grievance Portal</span>
+          <small class="text-white-50 text-xs">AI Railway Complaint System</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto ms-lg-4">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quick-services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#ai-preview">AI Live Preview</a></li>
+          <li class="nav-item"><a class="nav-link" href="track.html">Track Complaint</a></li>
+        </ul>
+
+        <div id="nav-auth-buttons" class="d-flex gap-2">
+          <a href="login.html" class="btn btn-outline-light rounded-pill px-4">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+          </a>
+          <a href="register.html" class="btn btn-warning rounded-pill px-4 text-dark fw-bold">
+            <i class="bi bi-person-plus-fill me-1"></i> Register
+          </a>
+          <a href="admin-login.html" class="btn btn-outline-warning rounded-pill px-3">
+            <i class="bi bi-shield-lock me-1"></i> Admin
+          </a>
+        </div>
+
+        <div id="nav-user-container" class="dropdown d-none">
+          <button class="btn btn-light rounded-pill dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+            <div class="bg-primary text-white rounded-circle p-1 px-2 fw-bold"><i class="bi bi-person-fill"></i></div>
+            <div class="text-start">
+              <span id="nav-user-name" class="fw-bold d-block text-sm">User</span>
+              <small id="nav-user-role" class="text-muted text-xs">Passenger</small>
+            </div>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+            <li><a class="dropdown-item" href="passenger-dashboard.html"><i class="bi bi-speedometer2 me-2"></i>Passenger Portal</a></li>
+            <li><a class="dropdown-item" href="admin-dashboard.html"><i class="bi bi-shield-lock me-2"></i>Admin Dashboard</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#" onclick="Auth.logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container text-center py-5">
+      <div class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-3 fw-bold">
+        <i class="bi bi-cpu-fill me-1"></i> Pure Java ML • TF-IDF + Logistic Regression
+      </div>
+      <h1 class="display-4 fw-bold mb-3">Railway Passenger Grievance & AI Complaint Management</h1>
+      <p class="lead text-white-50 max-w-2xl mx-auto mb-4">
+        Submit your railway complaint, let AI classify it automatically, and track its resolution in real-time.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="register.html" class="btn btn-warning btn-lg rounded-pill px-5 fw-bold text-dark shadow">
+          Submit Complaint <i class="bi bi-send-fill ms-1 align-middle fs-6"></i>
+        </a>
+        <a href="track.html" class="btn btn-outline-light btn-lg rounded-pill px-4">
+          <i class="bi bi-search me-1"></i> Track Complaint
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Services -->
+  <section id="quick-services" class="container py-5">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-dark">Quick Grievance Categories</h2>
+      <p class="text-muted">Instant AI Categorization for Passenger Grievances</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4 col-lg-2-4">
+        <div class="card glass-card h-100 text-center p-4">
+          <div class="badge bg-primary-subtle text-primary p-3 rounded-circle mx-auto mb-3">
+            <i class="bi bi-clock-history fs-2"></i>
+          </div>
+          <h5 class="fw-bold">Train Delay</h5>
+          <p class="text-secondary text-sm">Schedule delays, halts, timetable issues.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-2-4">
+        <div class="card glass-card h-100 text-center p-4">
+          <div class="badge bg-purple-subtle text-purple p-3 rounded-circle mx-auto mb-3">
+            <i class="bi bi-ticket-perforated fs-2"></i>
+          </div>
+          <h5 class="fw-bold">Ticket & Reservation</h5>
+          <p class="text-secondary text-sm">PNR, waitlist, refund, booking issues.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-2-4">
+        <div class="card glass-card h-100 text-center p-4">
+          <div class="badge bg-success-subtle text-success p-3 rounded-circle mx-auto mb-3">
+            <i class="bi bi-droplet-half fs-2"></i>
+          </div>
+          <h5 class="fw-bold">Cleanliness</h5>
+          <p class="text-secondary text-sm">Toilet, washroom, OBHS housekeeping.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-2-4">
+        <div class="card glass-card h-100 text-center p-4">
+          <div class="badge bg-warning-subtle text-warning p-3 rounded-circle mx-auto mb-3">
+            <i class="bi bi-cup-hot fs-2"></i>
+          </div>
+          <h5 class="fw-bold">Catering</h5>
+          <p class="text-secondary text-sm">Pantry food quality, overcharging, meal service.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-2-4">
+        <div class="card glass-card h-100 text-center p-4">
+          <div class="badge bg-danger-subtle text-danger p-3 rounded-circle mx-auto mb-3">
+            <i class="bi bi-wrench-adjustable fs-2"></i>
+          </div>
+          <h5 class="fw-bold">Coach Problems</h5>
+          <p class="text-secondary text-sm">AC cooling, fan, lights, charging sockets, berth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live AI Section -->
+  <section id="ai-preview" class="bg-light py-5 border-top border-bottom">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9 text-center">
+          <span class="badge bg-primary text-white px-3 py-2 rounded-pill mb-2">Java Machine Learning</span>
+          <h2 class="fw-bold text-dark mb-2">AI-Powered Complaint Classification</h2>
+          <p class="text-muted max-w-2xl mx-auto mb-4">
+            The system uses Natural Language Processing (NLP), TF-IDF feature vectorization, and Logistic Regression directly embedded inside the Java Spring Boot application to automatically classify railway complaints into categories, priorities, and departments with dynamic confidence scores.
+          </p>
+
+          <div class="card glass-card text-start p-4 shadow-sm">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Complaint Text / Description</label>
+              <textarea id="demo-complaint-input" class="form-control" rows="3" placeholder="Type a railway complaint to preview AI classification...">AC is not working in coach B3 and temperature inside is extremely hot.</textarea>
+            </div>
+
+            <button class="btn btn-warning w-100 py-2 rounded-pill fw-bold text-dark" onclick="runLiveAiPredict()">
+              <i class="bi bi-cpu me-2"></i> Predict Classification with Java AI Engine
+            </button>
+
+            <div id="demo-ai-result" class="mt-4 d-none p-4 bg-white border rounded-3 shadow-sm">
+              <!-- Result inserted via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Track Complaint Widget Section -->
+  <section class="container py-5 text-center">
+    <h2 class="fw-bold text-dark mb-2">Track Complaint Status</h2>
+    <p class="text-muted mb-4">Enter your complaint tracking number (e.g. RC-2026-000001) to view status history.</p>
+
+    <div class="max-w-xl mx-auto">
+      <div class="input-group input-group-lg shadow-sm rounded-pill overflow-hidden">
+        <input type="text" id="quick-track-input" class="form-control px-4 border-0" placeholder="Enter Complaint Number (RC-2026-000001)" value="RC-2026-000001">
+        <button class="btn btn-primary px-4 fw-bold" onclick="quickTrackComplaint()">
+          <i class="bi bi-search me-1"></i> Track
+        </button>
+      </div>
+
+      <div id="quick-track-result" class="mt-4 text-start d-none">
+        <!-- Live status output -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h5 class="fw-bold text-warning mb-3"><i class="bi bi-train-front-fill me-2"></i>RailAI Grievance System</h5>
+          <p class="text-white-50 text-sm">
+            AI Railway Complaint Classification & Management System. Automatically categorizes complaints, evaluates urgency, assigns departments, and provides audit tracking.
+          </p>
+        </div>
+        <div class="col-md-3">
+          <h6 class="fw-bold mb-3">Quick Links</h6>
+          <ul class="list-unstyled text-sm">
+            <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+            <li><a href="track.html" class="text-white-50 text-decoration-none">Track Complaint</a></li>
+            <li><a href="login.html" class="text-white-50 text-decoration-none">Passenger Login</a></li>
+            <li><a href="admin-login.html" class="text-white-50 text-decoration-none">Admin Login</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="fw-bold mb-3">Project Disclaimer</h6>
+          <p class="text-white-50 text-xs">
+            Independent academic/project application — not an official Indian Railways website. Built with Java Spring Boot, MySQL, and Vanilla Bootstrap.
+          </p>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <p class="text-center text-white-50 text-xs mb-0">&copy; 2026 AI Railway Complaint Classification & Management System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JS Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    async function runLiveAiPredict() {
+      const complaintText = document.getElementById('demo-complaint-input').value.trim();
+      const resContainer = document.getElementById('demo-ai-result');
+
+      if (!complaintText) {
+        App.showToast('Please enter a complaint description to test AI.', 'error');
+        return;
+      }
+
+      resContainer.classList.remove('d-none');
+      resContainer.innerHTML = `<span class="spinner-border spinner-border-sm me-2 text-primary"></span> Running TF-IDF + Logistic Regression inference in Java...`;
+
+      try {
+        const res = await App.fetchApi('/ai/predict', {
+          method: 'POST',
+          body: JSON.stringify({ complaint: complaintText })
+        });
+
+        const pct = Math.round((res.confidence || res.confidenceScore || 0.85) * 100);
+
+        resContainer.innerHTML = `
+          <div class="row align-items-center text-start g-3">
+            <div class="col-md-3">
+              <small class="text-muted d-block text-xs uppercase">Category</small>
+              <span class="badge bg-primary fs-6"><i class="bi bi-tag-fill me-1"></i>${res.category}</span>
+            </div>
+            <div class="col-md-3">
+              <small class="text-muted d-block text-xs uppercase">Priority</small>
+              <span class="badge badge-priority-${res.priority.toLowerCase()} fs-6">${res.priority}</span>
+            </div>
+            <div class="col-md-3">
+              <small class="text-muted d-block text-xs uppercase">Assigned Department</small>
+              <strong class="text-dark"><i class="bi bi-building me-1"></i>${res.department}</strong>
+            </div>
+            <div class="col-md-3">
+              <small class="text-muted d-block text-xs uppercase">Model Confidence</small>
+              <span class="text-success fw-bold fs-5">${pct}%</span>
+              <div class="confidence-meter mt-1"><div class="confidence-bar" style="width: ${pct}%"></div></div>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        resContainer.innerHTML = `<div class="text-danger"><i class="bi bi-exclamation-triangle me-1"></i> ${err.message}</div>`;
+      }
+    }
+
+    async function quickTrackComplaint() {
+      const number = document.getElementById('quick-track-input').value.trim();
+      const resContainer = document.getElementById('quick-track-result');
+
+      if (!number) {
+        App.showToast('Please enter a complaint number.', 'error');
+        return;
+      }
+
+      resContainer.classList.remove('d-none');
+      resContainer.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Searching database...`;
+
+      try {
+        const c = await App.fetchApi(`/complaints/track/${number}`);
+        resContainer.innerHTML = `
+          <div class="card glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="fw-bold text-dark mb-0"><i class="bi bi-hash"></i>${c.trackingNumber}</h5>
+              <span class="badge badge-status badge-${c.status.toLowerCase()} fs-6">${c.status}</span>
+            </div>
+            <h6 class="fw-semibold text-primary mb-2">${c.title}</h6>
+            <p class="text-secondary small mb-3">${c.description}</p>
+            <div class="row g-2 text-xs bg-light p-3 rounded">
+              <div class="col-6 col-md-3"><strong>Category:</strong> ${c.category}</div>
+              <div class="col-6 col-md-3"><strong>Priority:</strong> ${c.priority}</div>
+              <div class="col-6 col-md-3"><strong>Department:</strong> ${c.assignedDepartment || c.department}</div>
+              <div class="col-6 col-md-3"><strong>Created:</strong> ${App.formatDate(c.createdAt)}</div>
+            </div>
+            ${c.adminRemark ? `<div class="mt-3 alert alert-info py-2 px-3 mb-0 small"><strong>Remark:</strong> ${c.adminRemark}</div>` : ''}
+          </div>
+        `;
+      } catch (err) {
+        resContainer.innerHTML = `<div class="alert alert-danger py-2"><i class="bi bi-exclamation-circle me-1"></i> Complaint not found or invalid complaint number.</div>`;
+      }
+    }
+  </script>
+</body>
+</html>

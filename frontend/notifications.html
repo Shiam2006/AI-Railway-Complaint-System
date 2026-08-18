@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - AI Railway System</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-dark navbar-custom py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="bi bi-train-front-fill fs-4 text-warning me-2"></i>
+        <span class="fw-bold fs-5">RailAI Grievance Portal</span>
+      </a>
+      <div>
+        <a href="passenger-dashboard.html" class="btn btn-outline-light btn-sm rounded-pill px-3">Passenger Portal</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <div class="max-w-2xl mx-auto">
+      <div class="card glass-card border-0 shadow-lg rounded-4 p-4">
+        <h4 class="fw-bold text-dark mb-4"><i class="bi bi-bell-fill text-warning me-2"></i>Your System Notifications</h4>
+
+        <div id="full-notifications-list" class="list-group list-group-flush border-top">
+          <!-- Loaded via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const user = App.getUser();
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const listElem = document.getElementById('full-notifications-list');
+      try {
+        const notifications = await App.fetchApi('/passenger/notifications');
+        if (!notifications || notifications.length === 0) {
+          listElem.innerHTML = `<div class="py-5 text-center text-muted"><i class="bi bi-bell-slash fs-1 d-block mb-2"></i>No notifications yet.</div>`;
+          return;
+        }
+
+        let html = '';
+        notifications.forEach(n => {
+          html += `
+            <div class="list-group-item py-3 border-bottom ${n.isRead ? 'opacity-75' : 'bg-light'}">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <strong class="fs-6 ${n.isRead ? 'text-secondary' : 'text-primary'}"><i class="bi bi-info-circle-fill me-2"></i>${n.title}</strong>
+                <small class="text-muted">${App.formatDate(n.createdAt)}</small>
+              </div>
+              <div class="text-dark small">${n.message}</div>
+            </div>
+          `;
+        });
+        listElem.innerHTML = html;
+      } catch (err) {
+        listElem.innerHTML = `<div class="alert alert-danger py-2">${err.message}</div>`;
+      }
+    });
+  </script>
+</body>
+</html>

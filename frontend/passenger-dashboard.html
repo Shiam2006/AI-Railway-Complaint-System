@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passenger Portal - AI Railway Complaints</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="passenger-dashboard.html">
+        <div class="navbar-brand-logo me-2">
+          <i class="bi bi-person-workspace fs-4 text-warning"></i>
+        </div>
+        <div>
+          <span class="fw-bold fs-5 d-block">Passenger Portal</span>
+          <small class="text-white-50 text-xs">AI Railway Redressal System</small>
+        </div>
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+        <!-- Notification Dropdown -->
+        <div class="dropdown position-relative">
+          <button class="btn btn-outline-light rounded-circle p-2" type="button" data-bs-toggle="dropdown">
+            <i class="bi bi-bell-fill fs-5"></i>
+            <span id="notification-badge-count" class="notification-badge d-none">0</span>
+          </button>
+          <ul id="notification-list" class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2 p-0 style-scroll" style="width: 340px; max-height: 380px; overflow-y: auto;">
+            <li class="dropdown-item text-muted text-center py-3">Loading notifications...</li>
+          </ul>
+        </div>
+
+        <!-- User Info & Logout -->
+        <div id="nav-user-container" class="dropdown">
+          <button class="btn btn-light rounded-pill dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+            <div class="bg-primary text-white rounded-circle p-1 px-2 fw-bold"><i class="bi bi-person-fill"></i></div>
+            <span id="nav-user-name" class="fw-bold text-sm">Passenger</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+            <li><a class="dropdown-item" href="admin-dashboard.html"><i class="bi bi-shield-lock me-2"></i>Switch to Admin Portal</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#" onclick="Auth.logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="fw-bold text-dark mb-1">My Grievance Dashboard</h2>
+        <p class="text-muted mb-0">Lodge railway complaints and monitor real-time AI classification and status updates.</p>
+      </div>
+      <button class="btn btn-warning rounded-pill px-4 py-2 fw-bold text-dark shadow-sm" data-bs-toggle="modal" data-bs-target="#newComplaintModal">
+        <i class="bi bi-plus-circle-fill me-2"></i> Lodge New Complaint
+      </button>
+    </div>
+
+    <!-- Complaints List Container -->
+    <div class="row">
+      <div class="col-12">
+        <div id="passenger-complaints-list">
+          <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="mt-2 text-muted">Fetching registered complaints...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lodge New Complaint Modal -->
+  <div class="modal fade" id="newComplaintModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header bg-primary text-white border-0 rounded-top-4 py-3">
+          <h5 class="modal-title fw-bold"><i class="bi bi-pencil-square me-2"></i>Lodge Railway Complaint</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="complaint-form">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Complaint Subject / Title <span class="text-danger">*</span></label>
+              <input type="text" id="complaint-title" class="form-control" placeholder="e.g. AC cooling unit shut down in Coach B2" required>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Train Number / Name</label>
+                <input type="text" id="train-number" class="form-control" placeholder="e.g. 12951">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">PNR Number</label>
+                <input type="text" id="pnr-number" class="form-control" placeholder="e.g. 2415896321">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Coach & Seat Number</label>
+                <input type="text" id="seat-number" class="form-control" placeholder="e.g. B2-34">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Detailed Description <span class="text-danger">*</span></label>
+              <textarea id="complaint-desc" class="form-control" rows="4" placeholder="Describe the issue, location, and severity clearly..." required></textarea>
+            </div>
+
+            <!-- AI Live Preview Container -->
+            <div id="ai-preview-box" class="card bg-light border-primary-subtle p-3 mb-3 d-none">
+              <div id="ai-preview-content"></div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <button type="button" id="btn-live-ai-preview" class="btn btn-outline-secondary rounded-pill px-3">
+                <i class="bi bi-cpu me-1"></i> Preview AI Classification
+              </button>
+
+              <button type="submit" id="btn-submit-complaint" class="btn btn-warning rounded-pill px-4 fw-bold text-dark">
+                <i class="bi bi-send-fill me-2"></i> Submit Railway Complaint
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track Complaint Status Modal (Interactive Stepper) -->
+  <div class="modal fade" id="trackStatusModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header bg-dark text-white border-0 rounded-top-4">
+          <h5 class="modal-title fw-bold"><i class="bi bi-signpost-split me-2"></i>Live Complaint Tracking</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <span id="track-modal-tracking-id" class="badge bg-primary fs-6 mb-1">RC-2026-000001</span>
+              <h4 id="track-modal-title" class="fw-bold text-dark mb-0">Title</h4>
+            </div>
+            <span id="track-modal-status" class="badge badge-status badge-pending fs-6">SUBMITTED</span>
+          </div>
+
+          <!-- Stepper Visualization -->
+          <div class="stepper-wrapper my-4">
+            <div id="step-1" class="stepper-step completed">
+              <div class="stepper-icon"><i class="bi bi-check-lg"></i></div>
+              <div class="stepper-label">Submitted</div>
+            </div>
+            <div id="step-2" class="stepper-step active">
+              <div class="stepper-icon">2</div>
+              <div class="stepper-label">AI Classified</div>
+            </div>
+            <div id="step-3" class="stepper-step">
+              <div class="stepper-icon">3</div>
+              <div class="stepper-label">Dept Assigned</div>
+            </div>
+            <div id="step-4" class="stepper-step">
+              <div class="stepper-icon">4</div>
+              <div class="stepper-label">In Progress</div>
+            </div>
+            <div id="step-5" class="stepper-step">
+              <div class="stepper-icon">5</div>
+              <div class="stepper-label">Resolved</div>
+            </div>
+          </div>
+
+          <!-- Attributes Grid -->
+          <div class="row g-3 bg-light p-3 rounded-3 mt-3">
+            <div class="col-md-4">
+              <small class="text-muted d-block">AI Category</small>
+              <strong id="track-modal-category" class="text-primary">-</strong>
+            </div>
+            <div class="col-md-4">
+              <small class="text-muted d-block">AI Priority Level</small>
+              <strong id="track-modal-priority" class="text-danger">-</strong>
+            </div>
+            <div class="col-md-4">
+              <small class="text-muted d-block">Assigned Department</small>
+              <strong id="track-modal-department" class="text-dark">-</strong>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <label class="fw-semibold text-muted d-block">Official Administrative Remark</label>
+            <div id="track-modal-remark" class="p-3 bg-white border rounded text-dark fs-6 mt-1">No remarks added yet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="text-center py-4">
+    <div class="container">
+      <p class="mb-0">AI Railway Complaint Classification & Management System &copy; 2026</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/passenger.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+text,category,priority,department
+"Train is delayed by more than 4 hours without any notification or announcement",TRAIN_DELAY,HIGH,Train Operations
+"Train running very late and delayed at intermediate station for 3 hours",TRAIN_DELAY,HIGH,Train Operations
+"Locomotive breakdown caused train halt in middle of track for two hours",TRAIN_DELAY,HIGH,Train Operations
+"Train schedule delayed due to signal failure and track maintenance",TRAIN_DELAY,MEDIUM,Train Operations
+"Express train running 45 minutes late from original timetable schedule",TRAIN_DELAY,MEDIUM,Train Operations
+"Train delayed due to fog and bad weather conditions on route",TRAIN_DELAY,LOW,Train Operations
+"Ticket booking failed but amount deducted from bank account",TICKET_ISSUE,HIGH,Ticketing & Reservation
+"PNR status showing waitlisted despite booking confirmed ticket",TICKET_ISSUE,HIGH,Ticketing & Reservation
+"TTE demanded extra money for berth allocation without giving official receipt",TICKET_ISSUE,HIGH,Ticketing & Reservation
+"Unable to download e-ticket after payment completion on portal",TICKET_ISSUE,MEDIUM,Ticketing & Reservation
+"Tatkal ticket cancellation refund not credited after 7 days",TICKET_ISSUE,MEDIUM,Ticketing & Reservation
+"Seat number misallocated on passenger ticket booking confirmation",TICKET_ISSUE,LOW,Ticketing & Reservation
+"Washroom and toilet in coach S4 is extremely dirty, stinking, and stinks badly",CLEANLINESS,HIGH,Housekeeping
+"Garbage and waste plastic bottles overflowing near coach doorway and passage",CLEANLINESS,HIGH,Housekeeping
+"Dirty bedroll, unwashed blanket, and pillow provided in 2AC coach",CLEANLINESS,HIGH,Housekeeping
+"Floor of coach B3 is uncleaned and dust is everywhere",CLEANLINESS,MEDIUM,Housekeeping
+"Washroom water tap missing and toilet flush not working properly",CLEANLINESS,MEDIUM,Housekeeping
+"Litter scattered around seats in sleeper class coach",CLEANLINESS,LOW,Housekeeping
+"Food served in pantry meal is cold, stale, spoiled, and smells bad",CATERING,HIGH,Catering Services
+"Insects and bug found in pantry car dinner meal tray",CATERING,HIGH,Catering Services
+"Overcharging for bottled drinking water and tea above MRP rate",CATERING,HIGH,Catering Services
+"Quality of breakfast provided by catering staff is sub-standard",CATERING,MEDIUM,Catering Services
+"Ordered tea and snacks but pantry staff did not deliver to berth",CATERING,MEDIUM,Catering Services
+"Catering staff did not provide GST bill receipt for lunch meal",CATERING,LOW,Catering Services
+"AC is not working in coach B3 and temperature inside coach is extremely hot",COACH_PROBLEM,HIGH,Coach Maintenance
+"Air conditioning unit failure in 3AC coach causing suffocation and heat",COACH_PROBLEM,HIGH,Coach Maintenance
+"Fan and light charging socket not working near berth number 24",COACH_PROBLEM,MEDIUM,Coach Maintenance
+"Window glass cracked and door lock broken in coach A1",COACH_PROBLEM,HIGH,Coach Maintenance
+"Mobile charging socket power supply is faulty and dead",COACH_PROBLEM,LOW,Coach Maintenance
+"Berth chain loose and upper berth ladder step broken",COACH_PROBLEM,MEDIUM,Coach Maintenance
+"Luggage stolen from under the seat during night journey",OTHER,HIGH,General Grievance
+"Co-passengers drinking alcohol and causing nuisance in coach",OTHER,HIGH,General Grievance
+"Station platform display board not working for train arrival info",OTHER,MEDIUM,General Grievance
+"Porter demanded excessive money for luggage carrying at railway station",OTHER,LOW,General Grievance
+"General complaint regarding station waiting room cleanliness and seating",OTHER,LOW,General Grievance
